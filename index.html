@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร้านหูฟังสุดล้ำ - Earphone Hub (พร้อม Sidebar)</title>
+    <style>
+        /* ตั้งค่าพื้นฐาน */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Prompt';
+        }
+
+        body {
+            background-color: #f5f5f7;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- เมนูบาร์ด้านบนแบบติดหน้าจอ (Fixed Navigation) --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #1a1a1a;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            color: #ff4757;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 20px;
+        }
+
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #ff4757;
+        }
+
+        /* --- การจัดเลย์เอาต์หน้าจอหลักแบบมี Sidebar --- */
+        .main-wrapper {
+            max-width: 1200px;
+            margin: 80px auto 20px auto; /* เว้นด้านบนเพื่อไม่ให้เมนูบัง */
+            padding: 20px;
+            display: flex;
+            gap: 25px; /* ระยะห่างระหว่างเนื้อหาหลักกับ Sidebar */
+        }
+
+        /* ฝั่งเนื้อหาหลัก (กว้าง 70%) */
+        .content-area {
+            flex: 7;
+        }
+
+        /* ฝั่ง Sidebar (กว้าง 30%) */
+        .sidebar-area {
+            flex: 3;
+        }
+
+        /* --- สไตล์ของเนื้อหาหลัก --- */
+        section {
+            padding: 40px 25px; 
+            margin-bottom: 25px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #1a1a1a;
+            border-left: 5px solid #ff4757;
+            padding-left: 10px;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .services-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .service-card {
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+
+        .service-card h3 {
+            color: #ff4757;
+            margin-bottom: 5px;
+        }
+
+        .contact-links a {
+            display: inline-block;
+            margin-bottom: 10px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-facebook { background-color: #1877f2; }
+        .btn-line { background-color: #06c755; }
+
+        /* --- สไตล์ของ Sidebar (Widgets) --- */
+        .widget {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .widget h3 {
+            font-size: 18px;
+            color: #1a1a1a;
+            border-bottom: 2px solid #ff4757;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .widget ul {
+            list-style: none;
+        }
+
+        .widget ul li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 14px;
+        }
+
+        .widget ul li a {
+            text-decoration: none;
+            color: #555;
+            transition: color 0.2s;
+        }
+
+        .widget ul li a:hover {
+            color: #ff4757;
+        }
+
+        /* สไตล์พิเศษสำหรับ Tags */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .tag:hover {
+            background: #ff4757;
+            color: white;
+        }
+
+        /* สไตล์สำหรับปฏิทินแบบง่าย */
+        .calendar-box {
+            text-align: center;
+            background: #fff5f5;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #ffe3e3;
+        }
+
+        /* สไตล์สำหรับป้ายประชาสัมพันธ์ */
+        .banner-ad {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            color: white;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* รองรับการแสดงผลบนมือถือ */
+        @media (max-width: 768px) {
+            .main-wrapper {
+                flex-direction: column;
+            }
+            .nav-container {
+                flex-direction: column;
+            }
+            .nav-menu {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">🎧 ProAudio</a>
+            <ul class="nav-menu">
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#about">เกี่ยวกับเรา</a></li>
+                <li><a href="#services">บริการของเรา</a></li>
+                <li><a href="#contact">ติดต่อเรา</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        
+        <div class="content-area">
+            <section id="home" class="hero-section">
+                <h1>ยินดีต้อนรับสู่ ProAudio Shop</h1>
+                <p>ศูนย์รวมหูฟังชั้นนำ และบริการซ่อมแซมระดับมืออาชีพ</p>
+            </section>
+
+            <section id="about">
+                <h2>เกี่ยวกับเรา</h2>
+                <h3>ความเป็นมาของเรา</h3>
+                <p style="margin-top: 10px;">ร้าน ProAudio ของเราเริ่มต้นจากความหลงใหลในคุณภาพเสียงอันยอดเยี่ยม เราก่อตั้งขึ้นในปี พ.ศ. 2560 โดยกลุ่มวิศวกรเสียงและช่างเทคนิคผู้เชี่ยวชาญด้านหูฟัง ตลอดระยะเวลาที่ผ่านมาเรามุ่งมั่นที่จะส่งมอบประสบการณ์การฟังเพลงที่ดีที่สุดให้แก่ลูกค้าทุกท่าน ไม่ว่าจะเป็นกลุ่มนักฟังเพลงทั่วไป หรือระดับหูทอง (Audiophile)</p>
+            </section>
+
+            <section id="services">
+                <h2>บริการของเรา</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>🛠️ บริการซ่อมหูฟัง</h3>
+                        <p>รับซ่อมหูฟังทุกอาการ เช่น สายขาดใน, ลำโพงดับหนึ่งข้าง, เปลี่ยนฟองน้ำ, เปลี่ยนแบตเตอรี่หูฟังไร้สาย และโมดิฟายด์อัปเกรดสายเพื่อคุณภาพเสียงที่ดีขึ้น</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>🛒 จำหน่ายหูฟัง</h3>
+                        <p>ศูนย์รวมหูฟังแท้จากแบรนด์ชั้นนำระดับโลก มีให้เลือกสรรทุกประเภท รับประกันศูนย์ไทย 100% พร้อมห้องสำหรับทดลองฟังก่อนตัดสินใจซื้อ</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact">
+                <h2>ติดต่อเรา</h2>
+                <p style="margin-bottom: 15px;">หากคุณมีข้อสงสัย ต้องการปรึกษาอาการเสีย หรือสนใจสั่งซื้อสินค้า ติดต่อเราได้เลยครับ:</p>
+                <div class="contact-links">
+                    <a href="https://facebook.com" target="_blank" class="btn-facebook">Facebook: ProAudio Thailand</a>
+                    <a href="https://line.me" target="_blank" class="btn-line">Line Official: @proaudio</a>
+                </div>
+            </section>
+        </div>
+
+
+        <div class="sidebar-area">
+            
+            <div class="widget">
+                <h3>📰 ข่าวล่าสุด</h3>
+                <ul>
+                    <li><a href="#">• เปิดตัวหูฟังไร้สายรุ่นใหม่ตัดเสียงรบกวนเงียบกริบ</a></li>
+                    <li><a href="#">• โปรโมชั่นต้อนรับหน้าฝน ลดค่าซ่อมสาย 15%</a></li>
+                    <li><a href="#">• แนะนำวิธีการดูแลรักษาสายหูฟังไม่ให้ขาดใน</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3>🗂️ หมวดหมู่สินค้า</h3>
+                <ul>
+                    <li><a href="#">หูฟังแบบ In-Ear (ในรูหู)</a></li>
+                    <li><a href="#">หูฟังแบบ Over-Ear (ครอบหู)</a></li>
+                    <li><a href="#">หูฟังไร้สาย True Wireless</a></li>
+                    <li><a href="#">หูฟังเกมมิ่ง (Gaming Headset)</a></li>
+                    <li><a href="#">อุปกรณ์เสริมและอะไหล่</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3>🏷️ ป้ายกำกับ (Tags)</h3>
+                <div class="tag-cloud">
+                    <a href="#" class="tag">หูฟังเสียงดี</a>
+                    <a href="#" class="tag">ซ่อมหูฟัง</a>
+                    <a href="#" class="tag">Bluetooth</a>
+                    <a href="#" class="tag">ลดราคา</a>
+                    <a href="#" class="tag">Gaming</a>
+                    <a href="#" class="tag">หูฟังเบสหนัก</a>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3>🔥 สินค้ายอดนิยม</h3>
+                <ul>
+                    <li><a href="#">1. SonicBoom Pro X (9.5/10 คะแนน)</a></li>
+                    <li><a href="#">2. ClearVoice Wireless Air</a></li>
+                    <li><a href="#">3. BassMaster Studio V2</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3>⚡ เมนูลัด</h3>
+                <ul>
+                    <li><a href="#services">🔧 ส่งซ่อมออนไลน์ด่วน</a></li>
+                    <li><a href="#">📦 เช็คสถานะการเครมสินค้า</a></li>
+                    <li><a href="#">❓ คำถามที่พบบ่อย (FAQ)</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3>📅 ปฏิทินกิจกรรม</h3>
+                <div class="calendar-box">
+                    <p><strong>มิถุนายน 2026</strong></p>
+                    <p style="font-size: 13px; color: #777; margin-top: 5px;">วันเสาร์นี้: หน้าร้านมีกิจกรรมทดลองฟังฟรี!</p>
+                </div>
+            </div>
+
+            <div class="widget" style="background: transparent; padding: 0; box-shadow: none;">
+                <div class="banner-ad">
+                    <p>🎉 ฉลองครบรอบร้าน 🎉</p>
+                    <p style="font-size: 13px; font-weight: normal; margin-top: 5px;">ซื้อหูฟังวันนี้ แถมฟรีเคสกันรอยลิขสิทธิ์แท้!</p>
+                </div>
+            </div>
+
+        </div> </div> </body>
+</html>
